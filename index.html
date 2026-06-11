@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palak Agrawal — AI &amp; ML Developer</title>
+<meta name="description" content="Palak Agrawal — ML Research Intern at IIT Delhi, building AI products that help people. Computer vision, NLP, and LLM systems.">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --surface: #11161f;
+    --surface-2: #161d29;
+    --border: #232c3b;
+    --text: #e8edf4;
+    --muted: #94a1b3;
+    --accent: #5cc8ff;
+    --accent-2: #a78bfa;
+    --glow: rgba(92, 200, 255, 0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #0a0e14; }
+
+  /* ---- animated background ---- */
+  #bg-canvas { position: fixed; inset: 0; z-index: -2; }
+  .bg-glow {
+    position: fixed; z-index: -1; border-radius: 50%;
+    filter: blur(120px); opacity: 0.35; pointer-events: none;
+  }
+  .bg-glow.one { width: 480px; height: 480px; background: #1d4ed8; top: -160px; right: -120px; animation: drift 18s ease-in-out infinite alternate; }
+  .bg-glow.two { width: 420px; height: 420px; background: #6d28d9; bottom: -180px; left: -140px; animation: drift 22s ease-in-out infinite alternate-reverse; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-60px, 50px) scale(1.15); }
+  }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- nav ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(10, 14, 20, 0.72);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: 0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+    position: relative; padding: 4px 0; transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.25s ease; border-radius: 2px;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+  @media (max-width: 640px) { .nav-links { gap: 16px; } .nav-links a { font-size: 0.82rem; } }
+
+  /* ---- hero ---- */
+  header { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 60px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .kicker::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80; box-shadow: 0 0 12px #4ade80;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.12; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .gradient-text {
+    background: linear-gradient(92deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .typed-line {
+    font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 600;
+    color: var(--muted); min-height: 2.2em; margin-bottom: 20px;
+  }
+  .typed-line .caret {
+    display: inline-block; width: 2px; height: 1.1em; background: var(--accent);
+    vertical-align: text-bottom; margin-left: 3px; animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 620px; margin-bottom: 32px; }
+  .lede strong { color: var(--text); font-weight: 600; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px; text-decoration: none;
+    font-size: 0.95rem; font-weight: 600;
+    border: 1px solid var(--border); color: var(--text);
+    transition: transform 0.18s ease, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 24px var(--glow); }
+  .btn.primary {
+    background: linear-gradient(92deg, var(--accent), var(--accent-2));
+    border: none; color: #0a0e14;
+  }
+  .btn.primary:hover { box-shadow: 0 6px 28px rgba(92, 200, 255, 0.35); }
+
+  /* ---- sections ---- */
+  section { padding: 88px 0; }
+  .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 1.7rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .section-head h2 span { color: var(--accent); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 1.2rem; margin-right: 6px; }
+  .section-head::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, var(--border), transparent); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---- cards ---- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 22px;
+    position: relative;
+    transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; opacity: 0;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(92,200,255,0.07), transparent 40%);
+    transition: opacity 0.3s; pointer-events: none;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #2e3a4d; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
+  .card:hover::before { opacity: 1; }
+  .card h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .card .meta { color: var(--accent); font-size: 0.88rem; margin-bottom: 14px; font-weight: 500; }
+  .card p { color: var(--muted); margin-bottom: 10px; }
+  .card p strong, .card ul li strong { color: var(--text); }
+  .card ul { list-style: none; margin: 12px 0; }
+  .card ul li { padding-left: 22px; position: relative; color: var(--muted); margin-bottom: 10px; }
+  .card ul li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
+    background: rgba(92, 200, 255, 0.08); color: var(--accent);
+    border: 1px solid rgba(92, 200, 255, 0.18);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .card:hover .tag { background: rgba(92, 200, 255, 0.14); }
+  .card-links { margin-top: 18px; display: flex; gap: 18px; }
+  .card-links a {
+    color: var(--accent); text-decoration: none; font-size: 0.92rem; font-weight: 600;
+    transition: gap 0.2s;
+  }
+  .card-links a:hover { text-decoration: underline; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .grid .card { margin-bottom: 0; }
+
+  /* ---- skills ---- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .skill-group {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    transition: transform 0.2s ease, border-color 0.2s;
+  }
+  .skill-group:hover { transform: translateY(-3px); border-color: #2e3a4d; }
+  .skill-group h3 { font-size: 0.92rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .skill-group .tags { margin-top: 0; }
+  .skill-group .tag { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+  .skill-group:hover .tag { color: var(--text); }
+
+  /* ---- stats strip ---- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; margin-top: 8px; }
+  .stat {
+    text-align: center; padding: 26px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .stat .num {
+    font-size: 2rem; font-weight: 700;
+    background: linear-gradient(92deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat .label { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+  /* ---- footer ---- */
+  footer { padding: 80px 0 70px; border-top: 1px solid var(--border); text-align: center; }
+  footer h2 { font-size: 1.8rem; margin-bottom: 12px; }
+  footer p { color: var(--muted); margin-bottom: 28px; max-width: 480px; margin-inline: auto; }
+  footer .links { justify-content: center; }
+  .copyright { margin-top: 48px; font-size: 0.82rem; color: #5b6878; }
+
+  /* ---- scroll progress bar ---- */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 200; border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px rgba(92, 200, 255, 0.5);
+  }
+
+  /* ---- cursor follower ---- */
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; width: 34px; height: 34px;
+    border: 1.5px solid rgba(92, 200, 255, 0.55); border-radius: 50%;
+    pointer-events: none; z-index: 300;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, border-color 0.2s, opacity 0.3s;
+    opacity: 0;
+  }
+  #cursor-ring.hovering {
+    width: 56px; height: 56px;
+    border-color: var(--accent-2);
+    background: rgba(167, 139, 250, 0.06);
+  }
+  @media (pointer: coarse) { #cursor-ring { display: none; } }
+
+  /* ---- 3D tilt ---- */
+  .card { transform-style: preserve-3d; will-change: transform; }
+  .card > * { transform: translateZ(20px); }
+
+  /* ---- back to top ---- */
+  #to-top {
+    position: fixed; right: 22px; bottom: 22px; z-index: 150;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--accent); font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, border-color 0.2s, box-shadow 0.2s;
+  }
+  #to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  #to-top:hover { border-color: var(--accent); box-shadow: 0 6px 20px var(--glow); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="bg-glow one"></div>
+<div class="bg-glow two"></div>
+<div id="progress"></div>
+<div id="cursor-ring"></div>
+<button id="to-top" aria-label="Back to top">↑</button>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">palak<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container" id="top">
+
+  <header>
+    <div>
+      <p class="kicker">ML Research Intern @ IIT Delhi</p>
+      <h1>Hi, I'm <span class="gradient-text">Palak Agrawal</span>.</h1>
+      <p class="typed-line"><span id="typed"></span><span class="caret"></span></p>
+      <p class="lede">
+        I take ideas from research to <strong>deployed, working products</strong> — currently building
+        <strong>brain–computer interfaces</strong> and <strong>assistive smart glasses</strong> at IIT Delhi,
+        with shipped projects across computer vision, NLP, and LLM systems.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="mailto:palakagrawal541@gmail.com">Get in touch</a>
+        <a class="btn" href="https://github.com/palak348" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/palakagrawal77" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="research">
+    <div class="section-head reveal"><h2><span>01.</span>Research</h2></div>
+    <div class="card reveal">
+      <h3>Research Intern — Indian Institute of Technology (IIT) Delhi</h3>
+      <p class="meta">Assistive AI research under Prof. Soutik Betal · May 2026 – Present</p>
+      <ul>
+        <li><strong>Smart glasses for visually and hearing-impaired users</strong> — wearable AI that
+            recognizes objects, estimates depth, and understands scenes in real time, helping users
+            navigate the world independently. Focused on low-latency perception running on-device.</li>
+        <li><strong>Brain–computer interface for prosthetic control</strong> — translating EEG brain
+            signals (32-channel CGX headset) into movement commands: signal acquisition, preprocessing,
+            artifact removal, feature extraction, and ML-based intent recognition.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Computer Vision</span><span class="tag">EEG Signal Processing</span>
+        <span class="tag">Deep Learning</span><span class="tag">PyTorch</span>
+        <span class="tag">Assistive Technology</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head reveal"><h2><span>02.</span>Projects</h2></div>
+
+    <div class="card reveal">
+      <h3>LegalAuditor</h3>
+      <p class="meta">Browser extension that protects people from unfair contracts</p>
+      <p>Reads Terms of Service pages and instantly flags unfair clauses — color-coded by risk, with
+         plain-language explanations. A LegalBERT multi-label classifier and spaCy segmentation power a
+         real-time FastAPI backend behind a Chrome extension anyone can use.</p>
+      <div class="tags">
+        <span class="tag">NLP</span><span class="tag">LegalBERT</span><span class="tag">spaCy</span>
+        <span class="tag">FastAPI</span><span class="tag">Chrome Extension</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/palak348/LegalAuditor" target="_blank" rel="noopener">Code →</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h3>AI-Learning-Assistant</h3>
+        <p class="meta">Timestamped answers from recorded lectures</p>
+        <p>A RAG pipeline that turns lectures into a searchable knowledge base: Whisper transcription,
+           BGE-M3 embeddings, and Llama 3 generation. Runs fully offline and free via Ollama —
+           no fast internet or subscriptions needed.</p>
+        <div class="tags">
+          <span class="tag">RAG</span><span class="tag">Whisper</span>
+          <span class="tag">Llama 3</span><span class="tag">Ollama</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/palak348/AI-Learning-Assistant-RAG" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>Draftly</h3>
+        <p class="meta">Multi-agent AI research &amp; writing pipeline</p>
+        <p>A LangGraph multi-agent system that researches a topic on the live web (Tavily) and produces
+           structured, citation-backed content. Optimized with parallel LLM workers and caching;
+           deployed to production on Vercel.</p>
+        <div class="tags">
+          <span class="tag">LangGraph</span><span class="tag">LLM Agents</span>
+          <span class="tag">FastAPI</span><span class="tag">Next.js</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/palak348/Draftly" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head reveal"><h2><span>03.</span>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span>
+          <span class="tag">JavaScript</span><span class="tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Machine Learning</h3>
+        <div class="tags">
+          <span class="tag">Deep Learning</span><span class="tag">Computer Vision</span>
+          <span class="tag">NLP</span><span class="tag">EEG Signal Processing</span>
+          <span class="tag">Transformers</span><span class="tag">Embeddings</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Frameworks &amp; Libraries</h3>
+        <div class="tags">
+          <span class="tag">PyTorch</span><span class="tag">HuggingFace</span>
+          <span class="tag">spaCy</span><span class="tag">Whisper</span>
+          <span class="tag">LangGraph</span><span class="tag">FastAPI</span>
+          <span class="tag">Next.js</span><span class="tag">React</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>LLM Systems &amp; Tools</h3>
+        <div class="tags">
+          <span class="tag">RAG</span><span class="tag">LLM Agents</span>
+          <span class="tag">Prompt Engineering</span><span class="tag">Ollama</span>
+          <span class="tag">Git</span><span class="tag">Linux</span>
+          <span class="tag">MySQL</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>CS Fundamentals</h3>
+        <div class="tags">
+          <span class="tag">DBMS</span><span class="tag">Computer Networks</span>
+          <span class="tag">Operating Systems</span><span class="tag">OOP</span>
+          <span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Low-Level Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-top: 22px;">
+      <div class="stat reveal"><div class="num" data-count="4">0</div><div class="label">AI products built</div></div>
+      <div class="stat reveal"><div class="num" data-count="25">0</div><div class="label">GitHub repositories</div></div>
+      <div class="stat reveal"><div class="num" data-count="2">0</div><div class="label">Research projects @ IIT Delhi</div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head reveal"><h2><span>04.</span>Education</h2></div>
+    <div class="card reveal">
+      <h3>Bachelor's in Computer Science — Scaler School of Technology</h3>
+      <p class="meta">Aug 2024 – Present · Bengaluru, India · Expected Graduation 2028</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Let's <span class="gradient-text">build something</span> together.</h2>
+    <p>Whether it's assistive tech, an ML system, or just an idea worth exploring — my inbox is open.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:palakagrawal541@gmail.com">palakagrawal541@gmail.com</a>
+      <a class="btn" href="https://github.com/palak348" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/palakagrawal77" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="copyright">© 2026 Palak Agrawal · Designed &amp; built by hand</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- typing effect ---- */
+  var phrases = [
+    'I build AI products that help people.',
+    'Brain–computer interfaces.',
+    'Assistive computer vision.',
+    'NLP & LLM systems, end to end.'
+  ];
+  var typedEl = document.getElementById('typed');
+  if (reduceMotion) {
+    typedEl.textContent = phrases[0];
+  } else {
+    var pi = 0, ci = 0, deleting = false;
+    (function type() {
+      var current = phrases[pi];
+      if (!deleting) {
+        ci++;
+        typedEl.textContent = current.slice(0, ci);
+        if (ci === current.length) { deleting = true; return setTimeout(type, 1800); }
+        setTimeout(type, 55);
+      } else {
+        ci--;
+        typedEl.textContent = current.slice(0, ci);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; return setTimeout(type, 350); }
+        setTimeout(type, 28);
+      }
+    })();
+  }
+
+  /* ---- nav: scrolled style + active section ---- */
+  var nav = document.getElementById('nav');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var sections = ['research', 'projects', 'skills', 'contact'].map(function (id) {
+    return document.getElementById(id);
+  });
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+    var pos = window.scrollY + 140;
+    var active = -1;
+    sections.forEach(function (sec, i) { if (sec && sec.offsetTop <= pos) active = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle('active', i === active); });
+  }, { passive: true });
+
+  /* ---- scroll reveal ---- */
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+
+  /* ---- card cursor glow + 3D tilt ---- */
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+      if (finePointer && !reduceMotion) {
+        var rx = ((y / r.height) - 0.5) * -5;
+        var ry = ((x / r.width) - 0.5) * 5;
+        card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
+      }
+    });
+    card.addEventListener('mouseleave', function () {
+      card.style.transform = '';
+    });
+  });
+
+  /* ---- magnetic buttons ---- */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = 'translate(' + dx * 0.18 + 'px,' + (dy * 0.18 - 2) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+    });
+  }
+
+  /* ---- cursor follower ring ---- */
+  var ring = document.getElementById('cursor-ring');
+  if (finePointer && !reduceMotion) {
+    var ringX = 0, ringY = 0, mouseRX = 0, mouseRY = 0, ringVisible = false;
+    document.addEventListener('mousemove', function (e) {
+      mouseRX = e.clientX; mouseRY = e.clientY;
+      if (!ringVisible) { ring.style.opacity = '1'; ringVisible = true; }
+    });
+    document.addEventListener('mouseleave', function () { ring.style.opacity = '0'; ringVisible = false; });
+    (function followCursor() {
+      ringX += (mouseRX - ringX) * 0.18;
+      ringY += (mouseRY - ringY) * 0.18;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(followCursor);
+    })();
+    document.querySelectorAll('a, button, .card, .tag').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { ring.classList.add('hovering'); });
+      el.addEventListener('mouseleave', function () { ring.classList.remove('hovering'); });
+    });
+  }
+
+  /* ---- scroll progress + back to top ---- */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ---- hero glow parallax ---- */
+  if (finePointer && !reduceMotion) {
+    var glowOne = document.querySelector('.bg-glow.one');
+    var glowTwo = document.querySelector('.bg-glow.two');
+    document.addEventListener('mousemove', function (e) {
+      var px = (e.clientX / window.innerWidth - 0.5);
+      var py = (e.clientY / window.innerHeight - 0.5);
+      glowOne.style.translate = (px * -30) + 'px ' + (py * -30) + 'px';
+      glowTwo.style.translate = (px * 22) + 'px ' + (py * 22) + 'px';
+    });
+  }
+
+  /* ---- animated counters ---- */
+  var counterObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      counterObserver.unobserve(e.target);
+      var el = e.target, target = parseInt(el.getAttribute('data-count'), 10);
+      if (reduceMotion) { el.textContent = target; return; }
+      var start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.num[data-count]').forEach(function (el) { counterObserver.observe(el); });
+
+  /* ---- particle starfield background ---- */
+  var canvas = document.getElementById('bg-canvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduceMotion) {
+    var mouse = { x: -9999, y: -9999 };
+    document.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+    document.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
+    var COUNT = Math.min(70, Math.floor(window.innerWidth / 18));
+    for (var i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25
+      });
+    }
+    (function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(140, 180, 255, 0.5)';
+      particles.forEach(function (p) {
+        // gentle repulsion away from the cursor
+        var mdx = p.x - mouse.x, mdy = p.y - mouse.y;
+        var mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < 110 && mdist > 0) {
+          p.x += (mdx / mdist) * 1.4;
+          p.y += (mdy / mdist) * 1.4;
+        }
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        // thread connecting particles to the cursor
+        if (mdist < 180) {
+          ctx.strokeStyle = 'rgba(92, 200, 255,' + (0.18 * (1 - mdist / 180)) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      });
+      // connecting lines between near particles
+      for (var i = 0; i < particles.length; i++) {
+        for (var j = i + 1; j < particles.length; j++) {
+          var dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+          var d = dx * dx + dy * dy;
+          if (d < 12000) {
+            ctx.strokeStyle = 'rgba(120, 160, 255,' + (0.10 * (1 - d / 12000)) + ')';
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
